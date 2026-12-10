@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Травна система людини: від ротової порожнини до кишечника</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #F0F9F4;
+      --white: #FFFFFF;
+      --green-primary: #2ECC71;
+      --green-deep: #27AE60;
+      --green-dark: #145A32;
+      --lime-soft: #A8E6CF;
+      --aqua-soft: #E0F7FA;
+      --aqua-accent: #00B4D8;
+      --text-main: #132A1E;
+      --text-secondary: #375746;
+      --text-muted: #5A7B69;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 12px 34px rgba(39, 174, 96, 0.11), 0 2px 8px rgba(0, 180, 216, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(168, 230, 207, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(224, 247, 250, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 75% 55%, rgba(46, 204, 113, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(224, 247, 250, 0.8) 0%, transparent 45%),
+        linear-gradient(180deg, #FFFFFF 0%, #F0F9F4 35%, #EBF8F3 70%, #F0F9F4 100%);
+      background-attachment: fixed;
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    /* Frutiger Aero Decorative Background Layer (Bokeh, Droplets & Waves) */
+    .aero-bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(168, 230, 207, 0.35) 55%, rgba(224, 247, 250, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.8), 0 8px 24px rgba(46, 204, 113, 0.08);
+      animation: floatOrb 16s ease-in-out infinite;
+    }
+
+    .bokeh-1 { width: 280px; height: 280px; top: 6%; left: -60px; animation-delay: 0s; }
+    .bokeh-2 { width: 190px; height: 190px; top: 24%; right: 4%; animation-delay: -4s; }
+    .bokeh-3 { width: 130px; height: 130px; top: 52%; left: 6%; animation-delay: -8s; }
+    .bokeh-4 { width: 320px; height: 320px; bottom: 8%; right: -80px; animation-delay: -11s; }
+    .bokeh-5 { width: 95px; height: 95px; top: 72%; left: 46%; animation-delay: -6s; }
+
+    .aero-wave-ribbon {
+      position: absolute;
+      width: 140%;
+      left: -20%;
+      height: 260px;
+      border-radius: 48%;
+      background: linear-gradient(90deg, rgba(168, 230, 207, 0.24), rgba(224, 247, 250, 0.42), rgba(46, 204, 113, 0.14));
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      filter: blur(2px);
+    }
+
+    .wave-top { top: 340px; transform: rotate(-4deg); }
+    .wave-bottom { bottom: 280px; transform: rotate(3deg); }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-18px) scale(1.03); }
+    }
+
+    /* Sticky Header & Reading Progress Bar */
+    .aero-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 24px rgba(39, 174, 96, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .brand-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #A8E6CF 0%, #2ECC71 55%, #27AE60 100%);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(46, 204, 113, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.85);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-orb::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 7px;
+      width: 14px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      transform: rotate(-18deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--green-deep);
+      border-color: rgba(168, 230, 207, 0.8);
+      box-shadow: 0 4px 12px rgba(46, 204, 113, 0.12);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(180deg, #4CD986 0%, #2ECC71 52%, #27AE60 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 14px rgba(46, 204, 113, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8F8F0 100%);
+      border: 1px solid rgba(46, 204, 113, 0.35);
+      color: var(--green-deep);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(39, 174, 96, 0.12);
+    }
+
+    .reading-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(168, 230, 207, 0.35);
+      overflow: hidden;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #A8E6CF 0%, #2ECC71 50%, #00B4D8 100%);
+      border-radius: 0 4px 4px 0;
+      transition: width 0.1s linear;
+    }
+
+    /* Main Container */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* Glass Card Base (Frutiger Aero) */
+    .aero-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .aero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aero-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glossy Pill Buttons */
+    .aero-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .aero-pill-btn::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 6%;
+      right: 6%;
+      height: 48%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    .aero-pill-primary {
+      background: linear-gradient(180deg, #42DC82 0%, #2ECC71 50%, #27AE60 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(46, 204, 113, 0.32), inset 0 -2px 4px rgba(20, 90, 50, 0.2);
+    }
+
+    .aero-pill-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(46, 204, 113, 0.42), inset 0 1px 6px rgba(255, 255, 255, 0.7);
+    }
+
+    .aero-pill-secondary {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E0F7FA 100%);
+      color: var(--green-deep);
+      box-shadow: 0 6px 16px rgba(0, 180, 216, 0.12);
+    }
+
+    .aero-pill-secondary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #FFFFFF 0%, #A8E6CF 100%);
+      box-shadow: 0 10px 22px rgba(46, 204, 113, 0.22);
+    }
+
+    /* Hero Section & Team Strip */
+    .hero-section {
+      padding: 40px 44px 44px;
+      margin-bottom: 42px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(224, 247, 250, 0.76) 52%, rgba(168, 230, 207, 0.65) 100%);
+    }
+
+    .hero-top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E0F7FA 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(39, 174, 96, 0.1);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green-primary);
+      box-shadow: 0 0 8px var(--green-primary);
+    }
+
+    .team-pill-bar {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px rgba(39, 174, 96, 0.1), inset 0 1px 0 #FFFFFF;
+    }
+
+    .team-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-right: 2px;
+    }
+
+    .team-member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8F8F0 100%);
+      border: 1px solid rgba(46, 204, 113, 0.35);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(39, 174, 96, 0.08);
+    }
+
+    .team-member-chip::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #A8E6CF 0%, #2ECC71 100%);
+      box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.2vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #132A1E 0%, #1E8449 65%, #00838F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      max-width: 64ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-metrics-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .metric-bubble {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 249, 244, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(39, 174, 96, 0.08), inset 0 1px 0 #FFFFFF;
+    }
+
+    .metric-value {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.32rem;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Section Layout (Desktop-first Two-Column Grid) */
+    .study-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 86px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-num-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #FFFFFF;
+      background: linear-gradient(145deg, #58E292 0%, #2ECC71 50%, #27AE60 100%);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(46, 204, 113, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.8);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-grid-2col {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .theory-column, .media-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card-pad {
+      padding: 26px 28px;
+    }
+
+    .card-title {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title-badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: linear-gradient(180deg, #E0F7FA 0%, #A8E6CF 100%);
+      color: var(--green-dark);
+      border: 1px solid #FFFFFF;
+    }
+
+    /* Definition Callout */
+    .definition-box {
+      background: linear-gradient(135deg, rgba(224, 247, 250, 0.75) 0%, rgba(168, 230, 207, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-left: 5px solid var(--green-primary);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .definition-box strong {
+      color: var(--green-dark);
+    }
+
+    /* Fact Chips / Stat Pills */
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8F8F0 100%);
+      border: 1px solid rgba(46, 204, 113, 0.32);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      box-shadow: 0 3px 10px rgba(39, 174, 96, 0.08);
+    }
+
+    /* Lists */
+    .aero-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .aero-list li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .aero-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #A8E6CF 0%, #2ECC71 100%);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(46, 204, 113, 0.35);
+    }
+
+    .aero-list li strong {
+      color: var(--text-main);
+    }
+
+    /* Sub-cards Grid */
+    .mini-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .mini-glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      box-shadow: 0 4px 14px rgba(39, 174, 96, 0.07);
+      transition: var(--transition);
+    }
+
+    .mini-glass-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 20px rgba(46, 204, 113, 0.14);
+    }
+
+    .mini-glass-card h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 6px;
+    }
+
+    .mini-glass-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Tabs */
+    .aero-tabs {
+      margin-top: 8px;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      border-radius: var(--radius-lg);
+      background: rgba(224, 247, 250, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--green-deep);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #45DF85 0%, #2ECC71 52%, #27AE60 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(46, 204, 113, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeTab 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Accordions */
+    .aero-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .accordion-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(39, 174, 96, 0.06);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 13px 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 244, 0.7) 100%);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .accordion-trigger:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E0F7FA 100%);
+      color: var(--green-deep);
+    }
+
+    .accordion-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #A8E6CF 0%, #2ECC71 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, padding 0.32s ease;
+      padding: 0 18px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .accordion-item.open .accordion-content {
+      max-height: 500px;
+      padding: 12px 18px 16px;
+      border-top: 1px solid rgba(168, 230, 207, 0.45);
+    }
+
+    /* 3D Model Viewport Slot (Frutiger Aero Glass Container + Sketchfab) */
+    .slot-3d-card {
+      padding: 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(224, 247, 250, 0.72) 55%, rgba(168, 230, 207, 0.52) 100%);
+    }
+
+    .slot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slot-badge-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #38D9A9 0%, #2ECC71 55%, #27AE60 100%);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(46, 204, 113, 0.28);
+    }
+
+    .slot-portal-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .slot-3d-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .viewport-3d-stage {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(224, 247, 250, 0.65) 55%, rgba(168, 230, 207, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px rgba(39, 174, 96, 0.1), inset 0 2px 10px rgba(39, 174, 96, 0.06);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sketchfab-embed-wrapper {
+      width: 100%;
+    }
+
+    .sketchfab-embed-wrapper iframe {
+      width: 100%;
+      height: 330px;
+      border: none;
+      display: block;
+    }
+
+    .sketchfab-embed-wrapper p {
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      margin: 0 !important;
+      padding: 8px 14px !important;
+      background: rgba(255, 255, 255, 0.88);
+      border-top: 1px solid rgba(168, 230, 207, 0.55);
+      color: var(--text-secondary) !important;
+      line-height: 1.4;
+    }
+
+    .sketchfab-embed-wrapper p a {
+      font-weight: 700 !important;
+      color: var(--green-deep) !important;
+      text-decoration: none;
+    }
+
+    .sketchfab-embed-wrapper p a:hover {
+      text-decoration: underline;
+    }
+
+    /* Real Photo / Histological Section Card (Adaptive for Portrait, Square & Landscape Photos) */
+    .photo-slot-card {
+      padding: 20px;
+    }
+
+    .photo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #E0F7FA 0%, #B2EBF2 100%);
+      color: #006064;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid #FFFFFF;
+    }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.96), rgba(240, 249, 244, 0.88) 60%, rgba(224, 247, 250, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 2px 10px rgba(39, 174, 96, 0.07);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-frame img:hover {
+      transform: scale(1.015);
+    }
+
+    .photo-fallback {
+      width: 100%;
+      padding: 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 190px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95), rgba(224, 247, 250, 0.65) 65%, rgba(168, 230, 207, 0.45) 100%);
+      border: 1.5px dashed rgba(0, 180, 216, 0.38);
+      border-radius: var(--radius-lg);
+    }
+
+    .photo-fallback-pill {
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #006064;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(0, 180, 216, 0.12);
+    }
+
+    .photo-fallback-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .photo-fallback-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      max-width: 380px;
+    }
+
+    .photo-source-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E0F7FA 100%);
+      border: 1px solid rgba(0, 180, 216, 0.35);
+      color: #006064;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 180, 216, 0.14);
+      transition: var(--transition);
+    }
+
+    .photo-source-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #FFFFFF 0%, #A8E6CF 100%);
+      color: var(--green-dark);
+    }
+
+    .photo-caption-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-caption {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .photo-inline-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .photo-inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Image Lightbox Modal */
+    .aero-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(19, 42, 30, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .aero-lightbox.open {
+      display: flex;
+    }
+
+    .aero-lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .aero-lightbox-inner img {
+      max-width: 88vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+
+    .aero-lightbox-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .aero-lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: linear-gradient(180deg, #42DC82 0%, #27AE60 100%);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Glossary Section */
+    .glossary-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      flex: 1 1 340px;
+      max-width: 520px;
+    }
+
+    .glossary-search-input {
+      width: 100%;
+      padding: 13px 44px 13px 20px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      box-shadow: 0 6px 20px rgba(39, 174, 96, 0.1), inset 0 2px 5px rgba(39, 174, 96, 0.05);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .glossary-search-input:focus {
+      border-color: var(--green-primary);
+      background: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(46, 204, 113, 0.2), 0 0 0 4px rgba(168, 230, 207, 0.45);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(180deg, #E0F7FA 0%, #A8E6CF 100%);
+      color: var(--green-dark);
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glossary-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      background: rgba(255, 255, 255, 0.84);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .glossary-item {
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 18px rgba(39, 174, 96, 0.08), inset 0 1px 0 #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .glossary-item:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(168, 230, 207, 0.95);
+      box-shadow: 0 12px 26px rgba(46, 204, 113, 0.16);
+    }
+
+    .glossary-term {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--green-deep);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glossary-term::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-primary);
+      flex-shrink: 0;
+    }
+
+    .glossary-def {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .glossary-empty {
+      display: none;
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Age-Based Health Section (30-40-50-60) */
+    .age-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .age-pillar-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(224, 247, 250, 0.65) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: 0 6px 16px rgba(39, 174, 96, 0.08), inset 0 1px 0 #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .age-pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(46, 204, 113, 0.15);
+    }
+
+    .age-pillar-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #E8F8F0 0%, #A8E6CF 100%);
+      color: var(--green-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .age-pillar-card h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .age-pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .aero-footer {
+      text-align: center;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 1140px) {
+      .hero-grid,
+      .section-grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 10px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+      }
+
+      .nav-link {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 20px 14px 60px;
+      }
+
+      .hero-section {
+        padding: 24px 18px 28px;
+      }
+
+      .card-pad {
+        padding: 20px 18px;
+      }
+
+      .hero-metrics-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .sketchfab-embed-wrapper iframe {
+        height: 270px;
+      }
+
+      .photo-frame img {
+        max-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Frutiger Aero Ambient Background Elements -->
+  <div class="aero-bg-decor" aria-hidden="true">
+    <div class="bokeh-orb bokeh-1"></div>
+    <div class="bokeh-orb bokeh-2"></div>
+    <div class="bokeh-orb bokeh-3"></div>
+    <div class="bokeh-orb bokeh-4"></div>
+    <div class="bokeh-orb bokeh-5"></div>
+    <div class="aero-wave-ribbon wave-top"></div>
+    <div class="aero-wave-ribbon wave-bottom"></div>
+  </div>
+
+  <!-- Sticky Navigation Header with Reading Progress -->
+  <header class="aero-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-badge">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>Травна система людини</span>
+      </a>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">
+        Розділи
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Навігація по розділах">
+        <a href="#sec-general" class="nav-link">Загальне</a>
+        <a href="#sec-mouth-esophagus" class="nav-link">Рот і стравохід</a>
+        <a href="#sec-stomach" class="nav-link">Шлунок</a>
+        <a href="#sec-small-intestine" class="nav-link">Тонка кишка</a>
+        <a href="#sec-glands" class="nav-link">Печінка і підшлункова</a>
+        <a href="#sec-large-intestine" class="nav-link">Товста кишка</a>
+        <a href="#sec-glossary" class="nav-link">Глосарій</a>
+        <a href="#sec-health-ages" class="nav-link">Здоров'я 30–60</a>
+      </nav>
+    </div>
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="page-wrapper" id="top">
+
+    <!-- HERO SECTION -->
+    <section class="aero-card hero-section reveal">
+      <div class="hero-top-strip">
+        <div class="hero-tag">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span>Освітній інтерактивний конспект</span>
+        </div>
+        <div class="team-pill-bar" aria-label="Команда проєкту">
+          <span class="team-label">Команда:</span>
+          <span class="team-member-chip">Кожухар Матвій</span>
+          <span class="team-member-chip">Зрілий Максим</span>
+          <span class="team-member-chip">Василишин Максим</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">Травна система людини: від ротової порожнини до кишечника</h1>
+          <p class="hero-subtitle">
+            Структурований навчальний матеріал про будову травного каналу, великі та дрібні травні залози, ферментативне розщеплення поживних речовин і процеси всмоктування на кожному етапі травлення.
+          </p>
+          <div class="hero-actions">
+            <a href="#sec-general" class="aero-pill-btn aero-pill-primary">Почати вивчення</a>
+            <a href="#sec-glossary" class="aero-pill-btn aero-pill-secondary">Глосарій (31 термін)</a>
+            <a href="#sec-health-ages" class="aero-pill-btn aero-pill-secondary">Здоров'я у 30–60 років</a>
+          </div>
+        </div>
+        <div class="hero-metrics-panel">
+          <div class="metric-bubble">
+            <div class="metric-value">5 функцій</div>
+            <div class="metric-label">Секреторна, всмоктування, рухова, видільна, захисна</div>
+          </div>
+          <div class="metric-bubble">
+            <div class="metric-value">32 зуби</div>
+            <div class="metric-label">Формула 4 × (2 + 1 + 2 + 3) у дорослої людини</div>
+          </div>
+          <div class="metric-bubble">
+            <div class="metric-value">6–7 м</div>
+            <div class="metric-label">Довжина тонкої кишки (ворсинки збільшують площу у 8–10 разів)</div>
+          </div>
+          <div class="metric-bubble">
+            <div class="metric-value">1 500 г</div>
+            <div class="metric-label">Вага печінки (клітини гепатоцити продукують до 2 л жовчі/добу)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ЗАГАЛЬНА БУДОВА ТА ФУНКЦІЇ -->
+    <section class="study-section reveal" id="sec-general">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">1</span>
+          <h2 class="section-title">Вступ: Загальна будова та функції травної системи</h2>
+        </div>
+      </div>
+
+      <div class="section-grid-2col">
+        <div class="theory-column">
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Поняття травлення та поживні речовини</h3>
+            <div class="definition-box">
+              <strong>Травлення</strong> — це етап обміну речовин, сукупність процесів, які забезпечують механічне подрібнення і хімічне розщеплення поживних речовин, що надійшли до організму під час живлення, до простих, придатних для всмоктування та участі в обміні речовин.
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">
+              <strong>Поживні речовини та кінцеві продукти:</strong> білки, жири, вуглеводи під час розщеплення дають:
+            </p>
+            <div class="stat-row">
+              <span class="stat-pill">Енергію</span>
+              <span class="stat-pill">Утворення сполук</span>
+              <span class="stat-pill">Виконання роботи</span>
+              <span class="stat-pill">Виділяються: вуглекислий газ, тепло і вода</span>
+            </div>
+          </article>
+
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Функції та будова травної системи</h3>
+            <div class="aero-tabs" data-tab-group="sec1">
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="sec1-functions">5 функцій травної системи</button>
+                <button type="button" class="tab-btn" data-tab="sec1-structure">Будова травної системи</button>
+                <button type="button" class="tab-btn" data-tab="sec1-wall">Стінка порожнистих органів</button>
+              </div>
+
+              <div class="tab-panel active" id="sec1-functions">
+                <div class="mini-cards-grid">
+                  <div class="mini-glass-card">
+                    <h4>1. Секреторна</h4>
+                    <p>Вироблення ферментів, слизу тощо.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>2. Всмоктування</h4>
+                    <p>Надходження сполук у кров і лімфу.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>3. Рухова</h4>
+                    <p>Переміщення їжі.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>4. Видільна</h4>
+                    <p>Виведення неперетравлених рештків їжі.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>5. Захисна</h4>
+                    <p>Знешкодження бактерій.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="sec1-structure">
+                <ul class="aero-list">
+                  <li>
+                    <strong>Травний канал:</strong> ротова порожнина, глотка, стравохід, шлунок, тонка кишка, товста кишка, пряма кишка з анальним отвором.
+                  </li>
+                  <li>
+                    <strong>Травні залози (великі):</strong> слинні, підшлункова, печінка.
+                  </li>
+                  <li>
+                    <strong>Травні залози (дрібні):</strong> слинні, шлункові, кишкові.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" id="sec1-wall">
+                <p style="color: var(--text-secondary); margin-bottom: 10px;">
+                  Органи травного тракту є порожнистими. Будова стінки порожнистих органів травного тракту:
+                </p>
+                <ul class="aero-list">
+                  <li><strong>Зовнішня оболонка</strong> — зі сполучної тканини (сполучнотканинна оболонка).</li>
+                  <li><strong>Середня оболонка</strong> — сформована непосмугованими м'язами (шари м'язів).</li>
+                  <li><strong>Внутрішня підслизова оболонка</strong> — сполучнотканинна.</li>
+                  <li><strong>Внутрішня слизова оболонка.</strong></li>
+                  <li><strong>Додаткові структури на зрізі:</strong> також присутня брижа та судини (вена, артерія, лімфатична протока).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="media-column">
+          <!-- 3D MODEL SLOT #1: Травна система людини (загальний огляд) -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #1</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Травна система людини (загальний огляд)</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Human Digestive System 3D Model #digestive" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/3465f4f7acd245bba6f5f88526343984/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/human-digestive-system-3d-model-digestive-3465f4f7acd245bba6f5f88526343984" target="_blank" rel="nofollow noopener noreferrer">Human Digestive System 3D Model #digestive</a> by <a href="https://sketchfab.com/marlynbar" target="_blank" rel="nofollow noopener noreferrer">marlyn</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: РОТОВА ПОРОЖНИНА, ГЛОТКА ТА СТРАВОХІД -->
+    <section class="study-section reveal" id="sec-mouth-esophagus">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">2</span>
+          <h2 class="section-title">Ротова порожнина, глотка та стравохід</h2>
+        </div>
+      </div>
+
+      <div class="section-grid-2col">
+        <div class="theory-column">
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Процеси у ротовій порожнині</h3>
+            <div class="mini-cards-grid">
+              <div class="mini-glass-card">
+                <h4>Механічна та сенсорна дія</h4>
+                <p>Подрібнення їжі; аналіз їжі; перемішування, зволоження і склеювання їжі.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Хімічна дія, захист і всмоктування</h4>
+                <p>Первинне розщеплення вуглеводів; знезараження їжі; всмоктування деяких ліків.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Органи ротової порожнини, глотка та стравохід</h3>
+            <div class="aero-tabs" data-tab-group="sec2">
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="sec2-teeth">Зуби</button>
+                <button type="button" class="tab-btn" data-tab="sec2-tongue">Язик та мигдалики</button>
+                <button type="button" class="tab-btn" data-tab="sec2-saliva">Слинні залози та слина</button>
+                <button type="button" class="tab-btn" data-tab="sec2-pharynx">Глотка і ковтання</button>
+                <button type="button" class="tab-btn" data-tab="sec2-esophagus">Стравохід</button>
+              </div>
+
+              <!-- Tab: Зуби -->
+              <div class="tab-panel active" id="sec2-teeth">
+                <div class="stat-row">
+                  <span class="stat-pill">Зубна формула: 4 × (2 + 1 + 2 + 3) = 32</span>
+                  <span class="stat-pill">Молочні (з 6 міс.): 20</span>
+                  <span class="stat-pill">До 11–12 років: 28 постійних</span>
+                  <span class="stat-pill">До 25 років: +4 зуби мудрості</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Функція та види зубів:</strong> зуби подрібнюють їжу. Типи: різці, ікло, премоляри (малі кутні зуби), моляри (великі кутні зуби).</li>
+                  <li><strong>Вікові етапи розвитку:</strong> закладаються в ембріональний період, з'являються з 6 місяців — їх 20; до 11–12 років молочні зуби замінюються постійними — їх 28; до 25 років з'являються останні 4 зуби мудрості.</li>
+                  <li><strong>Зовнішня будова зуба:</strong> коронка, шийка, корінь.</li>
+                  <li><strong>Тканини зуба:</strong> <strong>емаль</strong> (зовнішній покрив, міцніше за дентин), <strong>дентин</strong>, <strong>цемент</strong>, <strong>пульпа</strong> (утворена сполучною тканиною, містить кровоносні судини і нерви, живить зуб).</li>
+                </ul>
+              </div>
+
+              <!-- Tab: Язик та мигдалики -->
+              <div class="tab-panel" id="sec2-tongue">
+                <ul class="aero-list">
+                  <li><strong>Язик (будова):</strong> м'язовий орган, утворений посмугованими м'язами, вкритий багатошаровим плоским незроговілим епітелієм і слизовою оболонкою; краї та верхня поверхня вкриті сосочками.</li>
+                  <li><strong>Язик (функції):</strong> аналізує їжу, переміщує та визначає її температуру, бере участь у вимові звуків.</li>
+                  <li><strong>Мигдалики:</strong> скупчення лімфоїдної тканини, що виконують захисну функцію.</li>
+                  <li><strong>Утвори ротової порожнини та зіва:</strong> піднебінні мигдалики, піднебінні дужки, тверде і м'яке піднебіння, піднебінний язичок, зів, губа.</li>
+                </ul>
+              </div>
+
+              <!-- Tab: Слинні залози та слина -->
+              <div class="tab-panel" id="sec2-saliva">
+                <div class="stat-row">
+                  <span class="stat-pill">Добовий об'єм слини: 1–1,5 л</span>
+                  <span class="stat-pill">3 пари великих слинних залоз</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Слинні залози:</strong> три пари великих (привушні, підщелепні, під'язикові) та велика кількість дрібних слинних залоз у слизовій оболонці язика і ротової порожнини.</li>
+                  <li><strong>Склад слини:</strong> вода, <strong>муцин</strong> (формує їжу в грудочки), <strong>лізоцим</strong> (сприяє загоєнню ран і знешкоджує мікроорганізми), ферменти <strong>амілаза</strong> (розщеплює крохмаль до мальтози) та <strong>мальтаза</strong> (розщеплює мальтозу до глюкози).</li>
+                  <li><strong>Слиновиділення:</strong> рефлекторний процес виділення слини в ротову порожнину внаслідок подразнення смакових рецепторів їжею.</li>
+                  <li><strong>Види та регуляція слиновиділення:</strong> безумовнорефлекторне (при подразненні рецепторів) та умовнорефлекторне (на вигляд і запах їжі). Регулюється нервовими центрами в корі великого (головного) мозку, гіпоталамусі (проміжний мозок) й довгастому мозку.</li>
+                </ul>
+              </div>
+
+              <!-- Tab: Глотка і ковтання -->
+              <div class="tab-panel" id="sec2-pharynx">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина глотки: 12–15 см</span>
+                  <span class="stat-pill">Перехід у стравохід: рівень IV шийного хребця</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Розташування:</strong> з'єднує ротову порожнину зі стравоходом. На рівні IV шийного хребця переходить у стравохід.</li>
+                  <li><strong>Носоглотка:</strong> хоани сполучають глотку з носовою порожниною.</li>
+                  <li><strong>Ротоглотка:</strong> сполучається із ротовою порожниною через зів; оточена мигдаликами, що утворюють <strong>кільце Пирогова</strong>.</li>
+                  <li><strong>Гортаноглотка:</strong> містить вхід у гортань.</li>
+                  <li><strong>Процеси у глотці:</strong> проведення їжі з порожнини рота до стравоходу; проведення повітря із порожнини носа у гортань.</li>
+                  <li><strong>Ковтання:</strong> комплекс рухових реакцій, що забезпечують перехід їжі через глотку й стравохід до шлунка (при ковтанні <strong>надгортанний хрящ</strong> опускається, запобігаючи надходженню їжі до трахеї).</li>
+                </ul>
+              </div>
+
+              <!-- Tab: Стравохід -->
+              <div class="tab-panel" id="sec2-esophagus">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина стравоходу: 25 см</span>
+                  <span class="stat-pill">Межі: від VI шийного до XI грудного хребця</span>
+                  <span class="stat-pill">Основна функція: рухова</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Будова та хід:</strong> порожнистий орган, продовження глотки, тягнеться від VI шийного хребця через усю грудну порожнину, проходить крізь отвір діафрагми і закінчується на рівні XI грудного хребця в черевній порожнині.</li>
+                  <li><strong>М'язова стінка:</strong> верхня третина стінки утворена посмугованими, а нижче — гладенькими м'язами.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="media-column">
+          <!-- 3D MODEL SLOT #2: Будова зуба в розрізі -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #2</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Будова зуба в розрізі</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Molar tooth with cross section and cavity" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/be96ffcd99074184bc29e51985949558/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/molar-tooth-with-cross-section-and-cavity-be96ffcd99074184bc29e51985949558" target="_blank" rel="nofollow noopener noreferrer">Molar tooth with cross section and cavity</a> by <a href="https://sketchfab.com/iqcenter" target="_blank" rel="nofollow noopener noreferrer">iqcenter</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL PHOTO SLOT #1: Анатомічний препарат щелепи -->
+          <div class="aero-card photo-slot-card">
+            <div class="slot-header">
+              <span class="photo-badge">РЕАЛЬНЕ ФОТО #1</span>
+              <span class="slot-portal-tag">Анатомічний препарат</span>
+            </div>
+            <div class="photo-frame">
+              <img
+                src="https://c8.alamy.com/comp/2ADEADY/neck-anatomy-illustration-sagittal-section-through-the-human-head-and-neck-showing-internal-structures-these-include-the-tongue-and-teeth-in-the-m-2ADEADY.jpg"
+                alt="Анатомічний препарат щелепи зі зміною молочних зубів на постійні"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="photo-fallback" style="display: none;">
+                <span class="photo-fallback-pill">Зовнішнє джерело фотографії</span>
+                <div class="photo-fallback-title">Анатомічний препарат щелепи зі зміною молочних зубів на постійні</div>
+                <p class="photo-fallback-desc">Череп дитини з молочними та зачатками постійних зубів (Dr. Lindsey Fitzharris).</p>
+                <a href="https://www.facebook.com/DrLindseyFitzharris/posts/childs-skull-showing-deciduous-teeth-babyprimary-teeth-and-permanent-teeth-locat/4524166170956935/?locale=pt_BR" target="_blank" rel="noopener noreferrer" class="photo-source-btn">
+                  Відкрити фото у джерелі &rarr;
+                </a>
+              </div>
+            </div>
+            <div class="photo-caption-row">
+              <p class="photo-caption">Анатомічний препарат щелепи зі зміною молочних зубів на постійні.</p>
+              <a href="https://www.facebook.com/DrLindseyFitzharris/posts/childs-skull-showing-deciduous-teeth-babyprimary-teeth-and-permanent-teeth-locat/4524166170956935/?locale=pt_BR" target="_blank" rel="noopener noreferrer" class="photo-inline-link">Джерело &nearr;</a>
+            </div>
+          </div>
+
+          <!-- 3D MODEL SLOT #3: Ротова порожнина, язик та слинні залози -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #3</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Ротова порожнина, язик та зуби</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Human mouth detailed" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/522eda0ec0e3413a914b1b298a791320/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/human-mouth-detailed-522eda0ec0e3413a914b1b298a791320" target="_blank" rel="nofollow noopener noreferrer">Human mouth detailed</a> by <a href="https://sketchfab.com/Mince" target="_blank" rel="nofollow noopener noreferrer">Mince</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D MODEL SLOT #4: Глотка та гортань (механізм ковтання) -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #4</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Сагітальний зріз голови та шиї (глотка й стравохід)</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Sagittal Section of Head and Neck" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/3aca242e2b4740b787d19c07ce8bbdb4/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/sagittal-section-of-head-and-neck-3aca242e2b4740b787d19c07ce8bbdb4" target="_blank" rel="nofollow noopener noreferrer">Sagittal Section of Head and Neck</a> by <a href="https://sketchfab.com/docjana" target="_blank" rel="nofollow noopener noreferrer">Anatomy by Doctor Jana</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL PHOTO SLOT #2: Анатомічний зріз голови та шиї -->
+          <div class="aero-card photo-slot-card">
+            <div class="slot-header">
+              <span class="photo-badge">РЕАЛЬНЕ ФОТО #2</span>
+              <span class="slot-portal-tag">Анатомічний зріз</span>
+            </div>
+            <div class="photo-frame">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkoFlnIwa6UduxyW-NABRl0Bnh7H6q8P7jh6onEXNZR2sk7mHNJe502Lw&s=10"
+                alt="Анатомічний зріз голови та шиї (глотка й стравохід)"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="photo-fallback" style="display: none;">
+                <span class="photo-fallback-pill">Зовнішнє джерело ілюстрації</span>
+                <div class="photo-fallback-title">Анатомічний зріз голови та шиї (глотка й стравохід)</div>
+                <p class="photo-fallback-desc">Сагітальний розріз голови та шиї із внутрішніми структурами ротової порожнини, глотки та гортані (Alamy).</p>
+                <a href="https://www.alamy.com/neck-anatomy-illustration-sagittal-section-through-the-human-head-and-neck-showing-internal-structures-these-include-the-tongue-and-teeth-in-the-m-image335303079.html" target="_blank" rel="noopener noreferrer" class="photo-source-btn">
+                  Відкрити ілюстрацію у джерелі &rarr;
+                </a>
+              </div>
+            </div>
+            <div class="photo-caption-row">
+              <p class="photo-caption">Анатомічний сагітальний зріз голови та шиї (глотка й стравохід).</p>
+              <a href="https://www.alamy.com/neck-anatomy-illustration-sagittal-section-through-the-human-head-and-neck-showing-internal-structures-these-include-the-tongue-and-teeth-in-the-m-image335303079.html" target="_blank" rel="noopener noreferrer" class="photo-inline-link">Джерело &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ШЛУНОК -->
+    <section class="study-section reveal" id="sec-stomach">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">3</span>
+          <h2 class="section-title">Шлунок</h2>
+        </div>
+      </div>
+
+      <div class="section-grid-2col">
+        <div class="theory-column">
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Загальна будова шлунка</h3>
+            <div class="definition-box">
+              <strong>Шлунок</strong> — порожнистий орган, найбільш розширена частина травного тракту з товстими м'язовими стінками, розташований під діафрагмою.
+            </div>
+            <div class="stat-row">
+              <span class="stat-pill">Об'єм: 1,5–3 л (здатний розтягуватись)</span>
+              <span class="stat-pill">Шлунковий сік: 0,5–2 л/добу</span>
+            </div>
+            <ul class="aero-list">
+              <li><strong>Відділи шлунка:</strong> дно шлунку, тіло шлунку, воротар (під діафрагмою).</li>
+              <li><strong>Оболонки стінки шлунка:</strong> внутрішня слизова, підслизова, м'язова, зовнішня серозна.</li>
+            </ul>
+          </article>
+
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Шлункові залози та процеси травлення у шлунку</h3>
+            <div class="aero-tabs" data-tab-group="sec3">
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="sec3-cells">4 типи клітин шлункових залоз</button>
+                <button type="button" class="tab-btn" data-tab="sec3-processes">Процеси та ферменти у шлунку</button>
+              </div>
+
+              <div class="tab-panel active" id="sec3-cells">
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">
+                  Залози слизової оболонки щодоби продукують <strong>0,5–2 л</strong> шлункового соку і містять чотири типи клітин:
+                </p>
+                <div class="mini-cards-grid">
+                  <div class="mini-glass-card">
+                    <h4>1. Додаткові клітини</h4>
+                    <p>Продукують <strong>слиз</strong>, що захищає стінки шлунку.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>2. Обкладові клітини</h4>
+                    <p>Виробляють <strong>хлоридну кислоту</strong> (сприяє набряканню білків, перетворює пепсиноген на пепсин, має бактерицидні властивості).</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>3. Головні клітини</h4>
+                    <p>Накопичують <strong>пепсиноген</strong> (перетворюється на <strong>пепсин</strong> і розщеплює пептидні зв'язки у молекулах білків) та <strong>прохімозин</strong> (перетворюється на <strong>хімозин</strong> для дії на білок молока).</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>4. Ендокринні клітини</h4>
+                    <p>Виробляють гормони, що впливають на моторику травного тракту: <strong>соматостатин</strong> (пригнічує), <strong>серотонін</strong> (стимулює), <strong>гістамін</strong> (посилює вироблення хлоридної кислоти).</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="sec3-processes">
+                <ul class="aero-list">
+                  <li><strong>Фізична обробка їжі:</strong> відбувається під дією хлоридної кислоти.</li>
+                  <li>
+                    <strong>Хімічна обробка під дією ферментів:</strong>
+                    <br>• <strong>Пепсин</strong> — розщеплює пептидні зв'язки білків;
+                    <br>• <strong>Хімозин</strong> — згортає білки молока;
+                    <br>• <strong>Желатиназа</strong> — розщеплює білок желатин;
+                    <br>• <strong>Ліпаза</strong> — розщеплює жири молока у дітей.
+                  </li>
+                  <li><strong>Знезаражування їжі:</strong> бактерицидна дія хлоридної кислоти.</li>
+                  <li><strong>Рухова дія:</strong> перемішування та проштовхування їжі.</li>
+                  <li><strong>Всмоктування:</strong> всмоктування води, спирту, солей, деяких ліків.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="media-column">
+          <!-- 3D MODEL SLOT #5: Шлунок (зовнішня будова та внутрішня слизова) -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #5</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Шлунок та дванадцятипала кишка (зовнішня й внутрішня будова)</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Detailed 3D Stomach with Duodenum" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/792444c753074b6593758c42e921324d/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/detailed-3d-stomach-with-duodenum-792444c753074b6593758c42e921324d" target="_blank" rel="nofollow noopener noreferrer">Detailed 3D Stomach with Duodenum</a> by <a href="https://sketchfab.com/flarar" target="_blank" rel="nofollow noopener noreferrer">flarar-01</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL PHOTO SLOT #3: Гістологічний зріз стінки шлунка -->
+          <div class="aero-card photo-slot-card">
+            <div class="slot-header">
+              <span class="photo-badge">РЕАЛЬНЕ ФОТО #3</span>
+              <span class="slot-portal-tag">Гістологія</span>
+            </div>
+            <div class="photo-frame">
+              <img
+                src="https://medcell.org/histology/gi_tract_lab/images/stomach_cardia.jpg"
+                alt="Гістологічний зріз стінки шлунка"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="photo-fallback" style="display: none;">
+                <span class="photo-fallback-pill">Гістологічний атлас (Medcell)</span>
+                <div class="photo-fallback-title">Гістологічний зріз стінки шлунка</div>
+                <p class="photo-fallback-desc">Мікропрепарат оболонок стінки шлунка (кардіальний відділ, слизова, підслизова та м'язова оболонки).</p>
+                <a href="https://medcell.org/histology/gi_tract_lab/stomach_cardia.php" target="_blank" rel="noopener noreferrer" class="photo-source-btn">
+                  Відкрити мікропрепарат у джерелі &rarr;
+                </a>
+              </div>
+            </div>
+            <div class="photo-caption-row">
+              <p class="photo-caption">Гістологічний зріз стінки шлунка (слизова, підслизова, м'язова та серозна оболонки).</p>
+              <a href="https://medcell.org/histology/gi_tract_lab/stomach_cardia.php" target="_blank" rel="noopener noreferrer" class="photo-inline-link">Джерело &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ТОНКИЙ КИШЕЧНИК -->
+    <section class="study-section reveal" id="sec-small-intestine">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">4</span>
+          <h2 class="section-title">Тонкий кишечник</h2>
+        </div>
+      </div>
+
+      <div class="section-grid-2col">
+        <div class="theory-column">
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Загальна характеристика тонкої кишки</h3>
+            <div class="definition-box">
+              <strong>Тонка кишка</strong> — найдовший відділ травного тракту між шлунком і товстою кишкою.
+            </div>
+            <div class="stat-row">
+              <span class="stat-pill">Довжина: 6–7 м</span>
+              <span class="stat-pill">Діаметр: 2,5–6 см</span>
+              <span class="stat-pill">Кишковий сік: 2–3 л/добу</span>
+            </div>
+            <ul class="aero-list">
+              <li><strong>Основні функції:</strong> моторика, секреція травних соків, розщеплення поживних речовин, всмоктування продуктів гідролізу.</li>
+              <li><strong>Кишковий сік:</strong> спеціальні залози слизової оболонки продукують кишковий сік (2–3 л/добу), що містить ферменти <strong>пепсин</strong>, <strong>ліпазу</strong>, <strong>амілазу</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Три відділи тонкої кишки та кишкові ворсинки</h3>
+            <div class="aero-tabs" data-tab-group="sec4">
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="sec4-duodenum">1. Дванадцятипала кишка</button>
+                <button type="button" class="tab-btn" data-tab="sec4-jejunum">2. Порожниста кишка</button>
+                <button type="button" class="tab-btn" data-tab="sec4-ileum">3. Клубова кишка</button>
+                <button type="button" class="tab-btn" data-tab="sec4-villi">Кишкові ворсинки</button>
+              </div>
+
+              <div class="tab-panel active" id="sec4-duodenum">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина: 12 пальців поперек (20–25 см)</span>
+                  <span class="stat-pill">Починається від воротаря шлунку</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Будова та залози:</strong> має стійку слизову оболонку; <strong>бруннерові залози</strong> виробляють кишковий сік із травними ферментами.</li>
+                  <li><strong>Функції дванадцятипалої кишки (5):</strong>
+                    <br>1) приведення pH харчової кашки, що надходить зі шлунка, до лужного;
+                    <br>2) початок кишкового травлення;
+                    <br>3) регуляція процесу секреції ферментів підшлункової залози і жовчі печінки;
+                    <br>4) підтримка зворотного зв'язку зі шлунком;
+                    <br>5) здійснення рефлекторного відкриття і закривання воротаря шлунка.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" id="sec4-jejunum">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина: 1–1,8 м</span>
+                  <span class="stat-pill">Кислотність: нейтральна або слабколужна (7–8 pH)</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Розташування:</strong> слідує за дванадцятипалою кишкою.</li>
+                  <li><strong>Функція порожнистої кишки:</strong> всмоктування речовин, що утворились у відділах, розташованих вище.</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" id="sec4-ileum">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина: 1,3–2,6 м</span>
+                  <span class="stat-pill">Кислотність: 7–8 pH</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Розташування та будова:</strong> завершує тонкий кишечник; порівняно із порожнистою має більший діаметр і товстіші стінки, густо обплетена кровоносними судинами.</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" id="sec4-villi">
+                <div class="stat-row">
+                  <span class="stat-pill">Збільшення всмоктуючої площі: у 8–10 разів</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Будова:</strong> кишкові ворсинки — вип'ячування пластинки слизової оболонки, що вільно виступають у просвіт тонкої кишки.</li>
+                  <li><strong>Основна функція:</strong> збільшення всмоктуючої площі слизової оболонки (усмоктувальна поверхня тонкої кишки збільшується в 8–10 разів).</li>
+                  <li><strong>Судини всередині ворсинки:</strong> кровоносні судини (артеріола, капіляри, венула) та лімфатична судина.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="media-column">
+          <!-- 3D MODEL SLOT #6: Тонка кишка -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #6</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Тонкий і товстий кишечник (анатомічне розташування)</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Small and large intestine" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/8a1ca8e3ca224cdeb9264674416bde38/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/small-and-large-intestine-8a1ca8e3ca224cdeb9264674416bde38" target="_blank" rel="nofollow noopener noreferrer">Small and large intestine</a> by <a href="https://sketchfab.com/antonia.sundberg" target="_blank" rel="nofollow noopener noreferrer">antonia.sundberg</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL PHOTO SLOT #4: Реальний гістологічний препарат кишкових ворсинок -->
+          <div class="aero-card photo-slot-card">
+            <div class="slot-header">
+              <span class="photo-badge">РЕАЛЬНЕ ФОТО #4</span>
+              <span class="slot-portal-tag">Гістологія</span>
+            </div>
+            <div class="photo-frame">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/3/38/Small_intestine_low_mag.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+                alt="Реальний гістологічний препарат кишкових ворсинок"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="photo-fallback" style="display: none;">
+                <span class="photo-fallback-pill">Матеріал Wikipedia (Intestinal villus)</span>
+                <div class="photo-fallback-title">Реальний гістологічний препарат кишкових ворсинок</div>
+                <p class="photo-fallback-desc">Мікрофотографія та схема будови кишкової ворсинки слизової оболонки тонкої кишки.</p>
+                <a href="https://en.wikipedia.org/wiki/Intestinal_villus" target="_blank" rel="noopener noreferrer" class="photo-source-btn">
+                  Відкрити ілюстрацію у джерелі &rarr;
+                </a>
+              </div>
+            </div>
+            <div class="photo-caption-row">
+              <p class="photo-caption">Реальний гістологічний препарат кишкових ворсинок слизової тонкої кишки.</p>
+              <a href="https://en.wikipedia.org/wiki/Intestinal_villus" target="_blank" rel="noopener noreferrer" class="photo-inline-link">Джерело &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ПЕЧІНКА ТА ПІДШЛУНКОВА ЗАЛОЗА -->
+    <section class="study-section reveal" id="sec-glands">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">5</span>
+          <h2 class="section-title">Великі травні залози (Печінка та Підшлункова залоза)</h2>
+        </div>
+      </div>
+
+      <div class="section-grid-2col">
+        <div class="theory-column">
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Печінка та підшлункова залоза — найбільші травні залози</h3>
+            <div class="aero-tabs" data-tab-group="sec5">
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="sec5-liver">Печінка та жовч</button>
+                <button type="button" class="tab-btn" data-tab="sec5-pancreas">Підшлункова залоза та ферменти</button>
+              </div>
+
+              <!-- Tab: Печінка -->
+              <div class="tab-panel active" id="sec5-liver">
+                <div class="stat-row">
+                  <span class="stat-pill">Вага печінки: близько 1 500 г</span>
+                  <span class="stat-pill">Клітини: гепатоцити</span>
+                  <span class="stat-pill">Жовч: до 2 л щодоби</span>
+                </div>
+                <ul class="aero-list" style="margin-bottom: 14px;">
+                  <li><strong>Розташування та кровопостачання:</strong> розташована під діафрагмою у правому підребер'ї. <strong>Ворітна вена</strong> приносить кров, що відтікає від кишечника, до печінки (також є печінкова вена, печінкова артерія, жовчна протока, печінкова долька).</li>
+                  <li><strong>Жовч:</strong> коричнева або зеленкувата рідина, утворюється у печінці (секреторна функція гепатоцитів), накопичується у жовчному міхурі (до 2 л щодоби).</li>
+                  <li><strong>Склад жовчі:</strong> жовчні кислоти, пігменти, холестерин, слиз.</li>
+                </ul>
+
+                <div class="aero-accordion">
+                  <div class="accordion-item open">
+                    <button type="button" class="accordion-trigger" aria-expanded="true">
+                      <span>5 функцій жовчі у травленні</span>
+                      <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                      <ul class="aero-list">
+                        <li><strong>Емульгування жирів</strong> — подрібнення до дрібних краплинок.</li>
+                        <li><strong>Активізація моторики</strong> тонкої кишки.</li>
+                        <li><strong>Сприяння всмоктуванню</strong> жиророзчинних вітамінів.</li>
+                        <li><strong>Створення сприятливих умов</strong> для роботи ферментів.</li>
+                        <li><strong>Знешкодження бактерій.</strong></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <button type="button" class="accordion-trigger" aria-expanded="false">
+                      <span>Інші 5 функцій печінки в організмі</span>
+                      <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                      <ul class="aero-list">
+                        <li><strong>Депонуюча:</strong> у печінці запасається <strong>глікоген</strong>, багато вітамінів (A, B12, D, E, K).</li>
+                        <li><strong>Участь в обміні речовин:</strong> білків, жирів, вуглеводів, неорганічних сполук.</li>
+                        <li><strong>Синтезуюча:</strong> утворення білків плазми крові, холестеролу.</li>
+                        <li><strong>Видільна:</strong> знешкодження амоніаку, перетворення його на сечовину і виведення.</li>
+                        <li><strong>Бар'єрна:</strong> печінка знешкоджує токсини, алкоголь, ліки, гормони.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Підшлункова залоза -->
+              <div class="tab-panel" id="sec5-pancreas">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина: 16–22 см</span>
+                  <span class="stat-pill">Вага: 70–80 г</span>
+                  <span class="stat-pill">Панкреатичний сік: до 2 л/добу (лужна реакція)</span>
+                </div>
+                <ul class="aero-list" style="margin-bottom: 14px;">
+                  <li><strong>Загальна характеристика:</strong> одночасно і травна залоза, і орган внутрішньої секреції. Розташована поперек задньої черевної стінки.</li>
+                  <li><strong>Частини залози:</strong> головка, тіло, хвіст.</li>
+                  <li><strong>Типи клітин:</strong> <strong>острівці Лангерганса</strong> виробляють гормони; інші клітини виробляють травні ферменти.</li>
+                </ul>
+
+                <h4 style="font-size: 0.96rem; color: var(--green-dark); margin-bottom: 8px;">Ферменти панкреатичного соку:</h4>
+                <div class="mini-cards-grid">
+                  <div class="mini-glass-card">
+                    <h4>Амілаза</h4>
+                    <p>Розщеплює крохмаль до олігосахаридів.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>Ліпаза</h4>
+                    <p>Розщеплює жири до жирних кислот і триатомного спирту гліцеролу.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>Трипсиноген → Трипсин</h4>
+                    <p>Розщеплює білки і пептиди до амінокислот.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>Хімотрипсиноген → Хімотрипсин</h4>
+                    <p>Розщеплює складні білки до пептидів.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>Нуклеаза</h4>
+                    <p>Розщеплює нуклеїнові кислоти до нуклеотидів.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="media-column">
+          <!-- 3D MODEL SLOT #7: Підшлункова залоза в розрізі -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #7</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Підшлункова залоза в розрізі (головка, тіло, хвіст і протока)</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Pancreas Cross Section Anatomy" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/8acf64dc315b49308b4fcbd47e48b92b/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/pancreas-cross-section-anatomy-8acf64dc315b49308b4fcbd47e48b92b" target="_blank" rel="nofollow noopener noreferrer">Pancreas Cross Section Anatomy</a> by <a href="https://sketchfab.com/h3ydari96" target="_blank" rel="nofollow noopener noreferrer">Nima</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL PHOTO SLOT #5: Реальний зразок жовчі у лабораторній ємності -->
+          <div class="aero-card photo-slot-card">
+            <div class="slot-header">
+              <span class="photo-badge">РЕАЛЬНЕ ФОТО #5</span>
+              <span class="slot-portal-tag">Лабораторний зразок</span>
+            </div>
+            <div class="photo-frame">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Bile_specimen.jpg/3840px-Bile_specimen.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+                alt="Реальний зразок жовчі у лабораторній ємності"
+                data-caption="Реальний зразок жовчі (коричнева або зеленкувата рідина у лабораторній ємності)"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="photo-fallback" style="display: none;">
+                <span class="photo-fallback-pill">Wikimedia Commons</span>
+                <div class="photo-fallback-title">Реальний зразок жовчі у лабораторній ємності</div>
+                <p class="photo-fallback-desc">Коричнева або зеленкувата рідина у лабораторній ємності (File:Bile_specimen.jpg).</p>
+                <a href="https://commons.wikimedia.org/wiki/File:Bile_specimen.jpg" target="_blank" rel="noopener noreferrer" class="photo-source-btn">
+                  Відкрити фото на Wikimedia &rarr;
+                </a>
+              </div>
+            </div>
+            <div class="photo-caption-row">
+              <p class="photo-caption">Реальний зразок жовчі (коричнева або зеленкувата рідина у лабораторній ємності).</p>
+              <a href="https://commons.wikimedia.org/wiki/File:Bile_specimen.jpg" target="_blank" rel="noopener noreferrer" class="photo-inline-link">Wikimedia &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ТОВСТИЙ КИШЕЧНИК -->
+    <section class="study-section reveal" id="sec-large-intestine">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">6</span>
+          <h2 class="section-title">Товстий кишечник</h2>
+        </div>
+      </div>
+
+      <div class="section-grid-2col">
+        <div class="theory-column">
+          <article class="aero-card card-pad">
+            <h3 class="card-title">Загальна характеристика та 3 частини товстої кишки</h3>
+            <div class="definition-box">
+              <strong>Товста кишка</strong> — нижня кінцева ділянка шлунково-кишкового тракту довжиною <strong>1,5–2 м</strong>. У ній відбувається остаточне травлення, всмоктування води, формування калових мас.
+            </div>
+
+            <div class="aero-tabs" data-tab-group="sec6">
+              <div class="tab-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="sec6-cecum">1. Сліпа кишка</button>
+                <button type="button" class="tab-btn" data-tab="sec6-colon">2. Ободова кишка (4 відділи)</button>
+                <button type="button" class="tab-btn" data-tab="sec6-rectum">3. Пряма кишка</button>
+                <button type="button" class="tab-btn" data-tab="sec6-functions">Функції товстої кишки</button>
+              </div>
+
+              <div class="tab-panel active" id="sec6-cecum">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина сліпої кишки: 3–8 см</span>
+                  <span class="stat-pill">Розташування: права клубова ділянка</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Будова:</strong> мішок довжиною 3–8 см у правій клубовій ділянці, нижче місця переходу тонкої кишки в товсту.</li>
+                  <li><strong>Апендикс:</strong> від сліпої кишки відходить червоподібний відросток — <strong>апендикс</strong> (важлива частина імунної системи людини).</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" id="sec6-colon">
+                <p style="color: var(--text-secondary); margin-bottom: 10px;">
+                  Ободова кишка складається з 4 відділів:
+                </p>
+                <div class="mini-cards-grid">
+                  <div class="mini-glass-card">
+                    <h4>1. Висхідна ободова кишка</h4>
+                    <p>Довжина <strong>24 см</strong>, діаметр <strong>7 см</strong>.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>2. Поперечна ободова кишка</h4>
+                    <p>Довжина в середньому <strong>50 см</strong>, діаметр <strong>6–7 см</strong>.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>3. Низхідна ободова кишка</h4>
+                    <p>Довжина <strong>10–12 см</strong>, діаметр <strong>6–7 см</strong>.</p>
+                  </div>
+                  <div class="mini-glass-card">
+                    <h4>4. Сигмоподібна ободова кишка</h4>
+                    <p>Переходить у пряму кишку.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="sec6-rectum">
+                <div class="stat-row">
+                  <span class="stat-pill">Довжина: 14–18 см</span>
+                  <span class="stat-pill">Діаметр: 4–7,5 см</span>
+                </div>
+                <ul class="aero-list">
+                  <li><strong>Будова та роль:</strong> кінцевий відділ товстої кишки та закінчення травного тракту; у ній накопичується кал.</li>
+                  <li><strong>Задній прохід:</strong> пряма кишка закінчується заднім проходом, який має <strong>внутрішній сфінктер</strong> та <strong>зовнішній сфінктер</strong>.</li>
+                </ul>
+              </div>
+
+              <div class="tab-panel" id="sec6-functions">
+                <ul class="aero-list">
+                  <li><strong>Секреція кишкового соку:</strong> містить невелику кількість ферментів, аналогічних тонкій кишці, але їхня дія є слабшою.</li>
+                  <li><strong>Рухова функція:</strong> скорочення стінок і переміщення вмісту.</li>
+                  <li><strong>Мутуалістичне травлення їжі за допомогою корисних бактерій:</strong> клітковина розщеплюється до глюкози, здійснюється захист від патогенів, синтезуються вітаміни <strong>B</strong> і <strong>K</strong>.</li>
+                  <li><strong>Всмоктування та формування:</strong> всмоктування води і формування калових мас.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="media-column">
+          <!-- 3D MODEL SLOT #8: Товстий кишечник та завершальний огляд травної системи -->
+          <div class="aero-card slot-3d-card">
+            <div class="slot-header">
+              <span class="slot-badge-3d">3D-МОДЕЛЬ #8</span>
+              <span class="slot-portal-tag">Sketchfab 3D</span>
+            </div>
+            <div class="slot-3d-heading">Товстий кишечник і завершальні відділи травної системи</div>
+            <div class="viewport-3d-stage">
+              <div class="sketchfab-embed-wrapper">
+                <iframe title="Sistem Pencernaan ismail smpn1baleendah" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share loading="lazy" src="https://sketchfab.com/models/940ecd6ac06347ef9cb645bf3e41200e/embed"></iframe>
+                <p>
+                  <a href="https://sketchfab.com/3d-models/sistem-pencernaan-ismail-smpn1baleendah-940ecd6ac06347ef9cb645bf3e41200e" target="_blank" rel="nofollow noopener noreferrer">Sistem Pencernaan ismail smpn1baleendah</a> by <a href="https://sketchfab.com/ismailfadlurrohman665" target="_blank" rel="nofollow noopener noreferrer">ismailfadlurrohman</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: ГЛОСАРІЙ -->
+    <section class="study-section reveal" id="sec-glossary">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">7</span>
+          <h2 class="section-title">Глосарій термінів</h2>
+        </div>
+      </div>
+
+      <div class="aero-card card-pad">
+        <div class="glossary-controls">
+          <div class="search-box-wrap">
+            <input
+              type="search"
+              id="glossarySearch"
+              class="glossary-search-input"
+              placeholder="Пошук терміна або визначення (наприклад: пепсин, емаль, жовч)..."
+              aria-label="Живий пошук по глосарію"
+            />
+            <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Очистити пошук">&times;</button>
+          </div>
+          <div class="glossary-counter" id="glossaryCounter">Показано: 31 із 31 термінів</div>
+        </div>
+
+        <div class="glossary-grid" id="glossaryGrid">
+          <div class="glossary-item" data-term="Травлення" data-def="етап обміну речовин, сукупність процесів механічного подрібнення і хімічного розщеплення поживних речовин до простих сполук.">
+            <div class="glossary-term">Травлення</div>
+            <div class="glossary-def">Етап обміну речовин, сукупність процесів механічного подрібнення і хімічного розщеплення поживних речовин до простих сполук.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Емаль" data-def="зовнішній покрив коронки зуба, міцніший за дентин.">
+            <div class="glossary-term">Емаль</div>
+            <div class="glossary-def">Зовнішній покрив коронки зуба, міцніший за дентин.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Дентин" data-def="тверда тканина зуба під емаллю.">
+            <div class="glossary-term">Дентин</div>
+            <div class="glossary-def">Тверда тканина зуба під емаллю.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Пульпа" data-def="внутрішня частина зуба, утворена сполучною тканиною, містить кровоносні судини і нерви, живить зуб.">
+            <div class="glossary-term">Пульпа</div>
+            <div class="glossary-def">Внутрішня частина зуба, утворена сполучною тканиною, містить кровоносні судини і нерви, живить зуб.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Мигдалики" data-def="скупчення лімфоїдної тканини у ротовій порожнині та глотці, що виконують захисну функцію.">
+            <div class="glossary-term">Мигдалики</div>
+            <div class="glossary-def">Скупчення лімфоїдної тканини у ротовій порожнині та глотці, що виконують захисну функцію.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Муцин" data-def="компонент слини, який формує їжу в грудочки.">
+            <div class="glossary-term">Муцин</div>
+            <div class="glossary-def">Компонент слини, який формує їжу в грудочки.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Лізоцим" data-def="компонент слини, який сприяє загоєнню ран і знешкоджує мікроорганізми.">
+            <div class="glossary-term">Лізоцим</div>
+            <div class="glossary-def">Компонент слини, який сприяє загоєнню ран і знешкоджує мікроорганізми.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Амілаза" data-def="фермент слини (розщеплює крохмаль до мальтози) та панкреатичного й кишкового соків (розщеплює крохмаль до олігосахаридів).">
+            <div class="glossary-term">Амілаза</div>
+            <div class="glossary-def">Фермент слини (розщеплює крохмаль до мальтози) та панкреатичного й кишкового соків (розщеплює крохмаль до олігосахаридів).</div>
+          </div>
+
+          <div class="glossary-item" data-term="Мальтаза" data-def="фермент слини, що розщеплює мальтозу до глюкози.">
+            <div class="glossary-term">Мальтаза</div>
+            <div class="glossary-def">Фермент слини, що розщеплює мальтозу до глюкози.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Слиновиділення" data-def="рефлекторний процес виділення слини в ротову порожнину внаслідок подразнення смакових рецепторів їжею.">
+            <div class="glossary-term">Слиновиділення</div>
+            <div class="glossary-def">Рефлекторний процес виділення слини в ротову порожнину внаслідок подразнення смакових рецепторів їжею.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Кільце Пирогова" data-def="утворення з мигдаликів, які оточують глотку.">
+            <div class="glossary-term">Кільце Пирогова</div>
+            <div class="glossary-def">Утворення з мигдаликів, які оточують глотку.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Ковтання" data-def="комплекс рухових реакцій, які забезпечують перехід їжі через глотку й стравохід до шлунка.">
+            <div class="glossary-term">Ковтання</div>
+            <div class="glossary-def">Комплекс рухових реакцій, які забезпечують перехід їжі через глотку й стравохід до шлунка.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Надгортанний хрящ" data-def="хрящ, який опускається при ковтанні, запобігаючи надходженню їжі до трахеї.">
+            <div class="glossary-term">Надгортанний хрящ</div>
+            <div class="glossary-def">Хрящ, який опускається при ковтанні, запобігаючи надходженню їжі до трахеї.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Пепсин" data-def="фермент шлункового (та кишкового) соку, що утворюється з пепсиногену і розщеплює пептидні зв'язки у молекулах білків.">
+            <div class="glossary-term">Пепсин</div>
+            <div class="glossary-def">Фермент шлункового (та кишкового) соку, що утворюється з пепсиногену і розщеплює пептидні зв'язки у молекулах білків.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Хімозин" data-def="фермент шлункового соку (утворюється з прохімозину), який згортає білки молока.">
+            <div class="glossary-term">Хімозин</div>
+            <div class="glossary-def">Фермент шлункового соку (утворюється з прохімозину), який згортає білки молока.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Желатиназа" data-def="фермент шлункового соку, що розщеплює білок желатин.">
+            <div class="glossary-term">Желатиназа</div>
+            <div class="glossary-def">Фермент шлункового соку, що розщеплює білок желатин.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Бруннерові залози" data-def="залози дванадцятипалої кишки, що виробляють кишковий сік із травними ферментами.">
+            <div class="glossary-term">Бруннерові залози</div>
+            <div class="glossary-def">Залози дванадцятипалої кишки, що виробляють кишковий сік із травними ферментами.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Кишкові ворсинки" data-def="вип'ячування пластинки слизової оболонки тонкої кишки, що збільшують всмоктувальну поверхню у 8–10 разів.">
+            <div class="glossary-term">Кишкові ворсинки</div>
+            <div class="glossary-def">Вип'ячування пластинки слизової оболонки тонкої кишки, що збільшують всмоктувальну поверхню у 8–10 разів.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Гепатоцити" data-def="клітини печінки, які виробляють жовч.">
+            <div class="glossary-term">Гепатоцити</div>
+            <div class="glossary-def">Клітини печінки, які виробляють жовч.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Ворітна вена" data-def="судина, яка приносить кров, що відтікає від кишечника, до печінки.">
+            <div class="glossary-term">Ворітна вена</div>
+            <div class="glossary-def">Судина, яка приносить кров, що відтікає від кишечника, до печінки.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Жовч" data-def="коричнева або зеленкувата рідина, що утворюється в печінці, накопичується в жовчному міхурі й емульгує жири.">
+            <div class="glossary-term">Жовч</div>
+            <div class="glossary-def">Коричнева або зеленкувата рідина, що утворюється в печінці, накопичується в жовчному міхурі й емульгує жири.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Емульгування жирів" data-def="подрібнення жирів під дією жовчі до дрібних краплинок.">
+            <div class="glossary-term">Емульгування жирів</div>
+            <div class="glossary-def">Подрібнення жирів під дією жовчі до дрібних краплинок.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Глікоген" data-def="запасна речовина, що депонується (накопичується) у печінці.">
+            <div class="glossary-term">Глікоген</div>
+            <div class="glossary-def">Запасна речовина, що депонується (накопичується) у печінці.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Острівці Лангерганса" data-def="клітини підшлункової залози, які виробляють гормони (функція внутрішньої секреції).">
+            <div class="glossary-term">Острівці Лангерганса</div>
+            <div class="glossary-def">Клітини підшлункової залози, які виробляють гормони (функція внутрішньої секреції).</div>
+          </div>
+
+          <div class="glossary-item" data-term="Панкреатичний сік" data-def="лужний травний сік підшлункової залози (до 2 л за добу).">
+            <div class="glossary-term">Панкреатичний сік</div>
+            <div class="glossary-def">Лужний травний сік підшлункової залози (до 2 л за добу).</div>
+          </div>
+
+          <div class="glossary-item" data-term="Ліпаза" data-def="фермент, що розщеплює жири до жирних кислот і гліцеролу (у шлунку — жири молока у дітей).">
+            <div class="glossary-term">Ліпаза</div>
+            <div class="glossary-def">Фермент, що розщеплює жири до жирних кислот і гліцеролу (у шлунку — жири молока у дітей).</div>
+          </div>
+
+          <div class="glossary-item" data-term="Трипсин" data-def="фермент панкреатичного соку (утворюється з трипсиногену), розщеплює білки і пептиди до амінокислот.">
+            <div class="glossary-term">Трипсин</div>
+            <div class="glossary-def">Фермент панкреатичного соку (утворюється з трипсиногену), розщеплює білки і пептиди до амінокислот.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Хімотрипсин" data-def="фермент панкреатичного соку (утворюється з хімотрипсиногену), розщеплює складні білки до пептидів.">
+            <div class="glossary-term">Хімотрипсин</div>
+            <div class="glossary-def">Фермент панкреатичного соку (утворюється з хімотрипсиногену), розщеплює складні білки до пептидів.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Нуклеаза" data-def="фермент панкреатичного соку, що розщеплює нуклеїнові кислоти до нуклеотидів.">
+            <div class="glossary-term">Нуклеаза</div>
+            <div class="glossary-def">Фермент панкреатичного соку, що розщеплює нуклеїнові кислоти до нуклеотидів.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Апендикс" data-def="червоподібний відросток сліпої кишки, важлива частина імунної системи людини.">
+            <div class="glossary-term">Апендикс</div>
+            <div class="glossary-def">Червоподібний відросток сліпої кишки, важлива частина імунної системи людини.</div>
+          </div>
+
+          <div class="glossary-item" data-term="Мутуалістичне травлення" data-def="травлення у товстій кишці за допомогою корисних бактерій (розщеплення клітковини до глюкози, синтез вітамінів B і K, захист від патогенів).">
+            <div class="glossary-term">Мутуалістичне травлення</div>
+            <div class="glossary-def">Травлення у товстій кишці за допомогою корисних бактерій (розщеплення клітковини до глюкози, синтез вітамінів B і K, захист від патогенів).</div>
+          </div>
+        </div>
+
+        <div class="glossary-empty" id="glossaryEmpty">
+          За вашим запитом термінів у глосарії не знайдено. Спробуйте змінити ключове слово.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: ЯК ТРИМАТИ ЗДОРОВ'Я В НОРМІ В 30-40-50-60 РОКІВ -->
+    <section class="study-section reveal" id="sec-health-ages">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num-orb">8</span>
+          <h2 class="section-title">Як тримати здоров'я в нормі в 30–40–50–60 років</h2>
+        </div>
+      </div>
+
+      <div class="aero-card card-pad">
+        <div class="definition-box">
+          <strong>Вікова фізіологія та профілактика:</strong> з кожним десятиліттям змінюються швидкість базального обміну речовин, ферментативна активність травних залоз, чутливість тканин до інсуліну та об'єм м'язової маси. Адаптація харчування, фізичної активності та профілактичних обстежень під вікові потреби дозволяє зберігати високий рівень енергії та здоров'я травної системи впродовж усього життя.
+        </div>
+
+        <div class="stat-row">
+          <span class="stat-pill">30 років: фундамент режиму</span>
+          <span class="stat-pill">40 років: контроль метаболізму</span>
+          <span class="stat-pill">50 років: підтримка слизових і кісток</span>
+          <span class="stat-pill">60 років: збереження м'язів і засвоєння нутрієнтів</span>
+        </div>
+
+        <div class="aero-tabs" data-tab-group="sec8" style="margin-top: 16px;">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="age-30">30 років</button>
+            <button type="button" class="tab-btn" data-tab="age-40">40 років</button>
+            <button type="button" class="tab-btn" data-tab="age-50">50 років</button>
+            <button type="button" class="tab-btn" data-tab="age-60">60 років</button>
+          </div>
+
+          <!-- 30 років -->
+          <div class="tab-panel active" id="age-30">
+            <div class="mini-cards-grid">
+              <div class="mini-glass-card">
+                <h4>Фізіологічний фокус</h4>
+                <p>Пік метаболічної та ферментативної активності, але високе навантаження на нервову систему й ризик нерегулярного харчування (гастрит, рефлюкс).</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Харчування та травлення</h4>
+                <p>Стабільний графік 3–4 прийомів їжі без тривалих перерв; 25–30 г клітковини щодня (овочі, злаки, бобові) для моторики та 1,5–2 л чистої води.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Рух і відновлення</h4>
+                <p>150+ хв аеробної активності на тиждень + 2–3 силові тренування для створення «запасу» м'язової маси; сон 7–8 годин для балансу лептину й греліну.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Профілактичний чекап</h4>
+                <p>Професійна гігієна та огляд зубів кожні 6 місяців (якісне подрібнення їжі), загальний аналіз крові, контроль феритину та вітаміну D раз на рік.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 40 років -->
+          <div class="tab-panel" id="age-40">
+            <div class="mini-cards-grid">
+              <div class="mini-glass-card">
+                <h4>Фізіологічний фокус</h4>
+                <p>Поступове зниження базального обміну на 3–5%, зниження чутливості до інсуліну та підвищене навантаження на печінку й жовчовивідні шляхи.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Харчування та травлення</h4>
+                <p>Обмеження простих цукрів і трансжирів для профілактики застою жовчі та стеатозу печінки; акцент на омега-3 жирні кислоти, гіркі трави й білок (1,2–1,4 г/кг).</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Рух і контроль стресу</h4>
+                <p>Поєднання силових вправ і кардіо для підтримки чутливості клітин до інсуліну; регулярна релаксація, оскільки кортизол погіршує кровотік слизової шлунка.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Профілактичний чекап</h4>
+                <p>Ліпідограма (холестерин, ЛПНЩ/ЛПВЩ), глюкоза та глікований гемоглобін (HbA1c), УЗД органів черевної порожнини, регулярний контроль артеріального тиску.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 50 років -->
+          <div class="tab-panel" id="age-50">
+            <div class="mini-cards-grid">
+              <div class="mini-glass-card">
+                <h4>Фізіологічний фокус</h4>
+                <p>Можливе зниження секреції хлоридної кислоти й пепсину в шлунку, сповільнення перистальтики товстої кишки та вікова гормональна перебудова.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Харчування та травлення</h4>
+                <p>Ретельне пережовування їжі, помірні порції, регулярне вживання ферментованих продуктів (кефір, йогурт, квашені овочі) для підтримки мікробіому та синтезу вітамінів B і K.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Рух і захист опорно-рухового апарату</h4>
+                <p>Силові тренування з помірною вагою для профілактики втрати м'язів (саркопенії) та зміцнення кісток; щоденна ходьба 7 000–10 000 кроків для перистальтики.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Профілактичний чекап</h4>
+                <p>Плановий скринінг товстої кишки (колоноскопія або тест на приховану кров), контроль вітаміну B12, кальцію, функцій щитоподібної залози та стану серця (ЕКГ).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 60 років -->
+          <div class="tab-panel" id="age-60">
+            <div class="mini-cards-grid">
+              <div class="mini-glass-card">
+                <h4>Фізіологічний фокус</h4>
+                <p>Зменшення об'єму травних соків і площі активного всмоктування в тонкій кишці, притуплення відчуття спраги, підвищена потреба в нутрієнтах.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Харчування та травлення</h4>
+                <p>Дрібне харчування 4–5 разів на день невеликими порціями; щадна обробка (на пару, запікання, тушкування); легкозасвоювані білки (риба, яйця, кисломолочні) та регулярне пиття води.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Рух, баланс і когнітивне здоров'я</h4>
+                <p>Щоденна помірна активність (хода, плавання, суглобова гімнастика, вправи на рівновагу та координацію), інтелектуальні навантаження та живе спілкування.</p>
+              </div>
+              <div class="mini-glass-card">
+                <h4>Профілактичний чекап</h4>
+                <p>Моніторинг вітаміну B12, вітаміну D, заліза, кальцію, печінкових і ниркових показників; прийом медикаментів виключно за узгодженням із лікарем для захисту слизової ШКТ.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="card-title" style="margin-top: 24px;">Чотири універсальні опори здоров'я у будь-якому віці</h3>
+        <div class="age-pillars-grid">
+          <div class="age-pillar-card">
+            <span class="age-pillar-tag">Опора 1</span>
+            <h4>Збалансований раціон і вода</h4>
+            <p>Основа меню — овочі, зелень, якісні білки, складні вуглеводи та корисні жири при мінімумі ультраоброблених продуктів і надлишку солі.</p>
+          </div>
+          <div class="age-pillar-card">
+            <span class="age-pillar-tag">Опора 2</span>
+            <h4>Системна фізична активність</h4>
+            <p>Поєднання аеробних навантажень для серця й судин із силовими вправами для м'язів стимулює обмін речовин і моторику кишечника.</p>
+          </div>
+          <div class="age-pillar-card">
+            <span class="age-pillar-tag">Опора 3</span>
+            <h4>Якісний сон і антистрес</h4>
+            <p>7–8 годин нічного сну в стабільному режимі відновлюють нервову регуляцію травних залоз та імунний бар'єр слизових оболонок.</p>
+          </div>
+          <div class="age-pillar-card">
+            <span class="age-pillar-tag">Опора 4</span>
+            <h4>Превентивна медицина</h4>
+            <p>Регулярні профілактичні огляди, турбота про здоров'я зубів і своєчасна корекція дефіцитів мікроелементів попереджають хронічні хвороби.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="aero-card aero-footer reveal">
+      Освітній конспект за матеріалами презентацій «Травна система людини: травлення у ротовій порожнині і шлунку» та «Травлення у кишечнику». Команда: Кожухар Матвій, Зрілий Максим, Василишин Максим.
+    </footer>
+
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="aero-lightbox" id="aeroLightbox" role="dialog" aria-modal="true" aria-label="Повноекранний перегляд зображення">
+    <div class="aero-lightbox-inner">
+      <button type="button" class="aero-lightbox-close" id="lightboxCloseBtn" aria-label="Закрити">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="aero-lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinksContainer = document.getElementById('navLinks');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      if (mobileMenuBtn && navLinksContainer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = navLinksContainer.classList.toggle('open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            navLinksContainer.classList.remove('open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Reading Progress Bar & Active Section Highlighting
+      const progressBar = document.getElementById('progressBar');
+      const sections = document.querySelectorAll('.study-section');
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+        if (progressBar) {
+          progressBar.style.width = scrollPercent + '%';
+        }
+
+        let currentSectionId = '';
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 160 && rect.bottom >= 160) {
+            currentSectionId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (currentSectionId && link.getAttribute('href') === '#' + currentSectionId) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 3. Smooth Scroll Reveal via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('visible'));
+      }
+
+      // 4. Interactive Tabs
+      const tabGroups = document.querySelectorAll('.aero-tabs');
+      tabGroups.forEach(group => {
+        const buttons = group.querySelectorAll('.tab-btn');
+        const panels = group.querySelectorAll('.tab-panel');
+
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-tab');
+
+            buttons.forEach(b => b.classList.remove('active'));
+            panels.forEach(p => p.classList.remove('active'));
+
+            btn.classList.add('active');
+            const targetPanel = group.querySelector('#' + targetId);
+            if (targetPanel) {
+              targetPanel.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // 5. Interactive Accordions
+      const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+      accordionTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          const isOpen = item.classList.toggle('open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // 6. Live Glossary Search
+      const searchInput = document.getElementById('glossarySearch');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const glossaryItems = document.querySelectorAll('.glossary-item');
+      const glossaryCounter = document.getElementById('glossaryCounter');
+      const glossaryEmpty = document.getElementById('glossaryEmpty');
+      const totalTerms = glossaryItems.length;
+
+      function filterGlossary() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        clearBtn.style.display = query.length > 0 ? 'flex' : 'none';
+
+        let visibleCount = 0;
+        glossaryItems.forEach(item => {
+          const term = (item.getAttribute('data-term') || '').toLowerCase();
+          const def = (item.getAttribute('data-def') || '').toLowerCase();
+          const matches = term.includes(query) || def.includes(query);
+
+          item.style.display = matches ? 'block' : 'none';
+          if (matches) visibleCount++;
+        });
+
+        glossaryCounter.textContent = `Показано: ${visibleCount} із ${totalTerms} термінів`;
+        glossaryEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterGlossary);
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          filterGlossary();
+          searchInput.focus();
+        });
+      }
+
+      // 7. Photo Lightbox Zoom
+      const lightbox = document.getElementById('aeroLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+      document.querySelectorAll('.photo-frame img').forEach(img => {
+        img.addEventListener('click', () => {
+          if (img.style.display === 'none') return;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCaption.textContent = img.getAttribute('data-caption') || img.alt;
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+
+      if (lightboxCloseBtn) {
+        lightboxCloseBtn.addEventListener('click', closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
